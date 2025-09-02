@@ -1,0 +1,79 @@
+//filename: android/app/build.gradle
+
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+    // Uncomment ONLY when using Firebase services
+    // Requires google-services.json in android/app/
+    // id "com.google.gms.google-services"
+}
+
+android {
+    namespace "in.medycart.delivery"
+    compileSdkVersion 35
+    ndkVersion "27.0.12077973"
+
+    compileOptions {
+        // Must match Kotlin jvmTarget and Java version requirements
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        // Must match Java version in compileOptions
+        jvmTarget = "17"
+    }
+
+    defaultConfig {
+        applicationId "in.medycart.delivery"
+        minSdkVersion 23
+        targetSdkVersion 35
+        versionCode flutter.versionCode.toInteger()
+        versionName flutter.versionName
+        multiDexEnabled true
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            shrinkResources false
+        }
+        release {
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+}
+
+dependencies {
+    // Desugaring version must support all library requirements
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.4"
+
+    // AndroidX libraries should be compatible with compileSdkVersion
+    implementation "androidx.multidex:multidex:2.0.1"
+
+    // Core KTX version must work with AGP version
+    implementation "androidx.core:core-ktx:1.12.0"
+
+    constraints {
+        implementation("androidx.core:core-ktx") {
+            version {
+                strictly("1.12.0")
+            }
+        }
+    }
+
+    // Uncomment ONLY when using specific Firebase products
+    // Requires Firebase Core dependency first
+    // implementation platform('com.google.firebase:firebase-bom:32.7.0')
+    // implementation 'com.google.firebase:firebase-analytics'
+}
+
+flutter {
+    source "../.."
+}
+

@@ -1,0 +1,121 @@
+
+## 3. **.gitignore** (Updated and comprehensive)
+
+```gitignore
+# Flutter/Dart/Pub related
+**/doc/api/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+**/ios/Flutter/.last_build_id
+
+# Android
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/app/src/main/java/local.properties
+**/android/app/src/main/java/keystore.properties
+**/android/app/src/main/java/keystore.jks
+**/android/app/src/main/java/.keystore
+**/android/app/src/main/java/debug.keystore
+**/android/app/src/main/java/release.keystore
+**/android/app/src/main/java/key.properties
+**/android/.gradle/
+**/android/.idea/
+**/android/local.properties
+**/android/generated/
+
+# iOS
+**/ios/.generated/
+**/ios/Flutter/App.framework/
+**/ios/Flutter/Flutter.framework/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/Pods/
+**/ios/.symlinks/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# Linux
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Misc
+*.class
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+*.symbols
+app.*.map.json
+migrate_working_dir/
+
+# Exceptions (keep these)
+!**/ios/Runner/Assets.xcassets/AppIcon.appiconset/**
+!**/ios/Runner/Assets.xcassets/LaunchImage.imageset/**
+!**/android/app/src/main/res/mipmap-*/
+!**/android/app/src/main/res/drawable-*/

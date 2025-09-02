@@ -1,0 +1,5 @@
+#base_url: https://medycart.in/new/ec_admin/medycart_apis/
+#timeout: 15000
+#logging:
+#  enabled: true
+#  level: debug

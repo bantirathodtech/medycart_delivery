@@ -1,0 +1,39 @@
+// filename: android/build.gradle
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // AGP version must match Gradle version (8.6.0 for Gradle 8.6)
+        // See compatibility chart: https://developer.android.com/studio/releases/gradle-plugin
+        // Keep AGP at 8.6.0 which requires Gradle 8.7
+        classpath "com.android.tools.build:gradle:8.6.0"
+
+        // Kotlin plugin version should work with both AGP and Gradle
+        // 1.9.20 is compatible with AGP 8.6.0
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.20"
+
+        // Google Services plugin version should be compatible with AGP
+        // Uncomment ONLY when using Firebase services
+        // Download google-services.json from Firebase Console and place in android/app/
+//        classpath "com.google.gms:google-services:4.4.2"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

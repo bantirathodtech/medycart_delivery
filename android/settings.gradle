@@ -1,0 +1,33 @@
+// filename: android/settings.gradle
+pluginManagement {
+    def flutterSdkPath = {
+        def properties = new Properties()
+        file("local.properties").withInputStream { properties.load(it) }
+        def flutterSdkPath = properties.getProperty("flutter.sdk")
+        if (flutterSdkPath == null) {
+            throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
+        }
+        return flutterSdkPath
+    }()
+
+    includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    // Flutter plugin loader version should match Flutter SDK version
+    id "dev.flutter.flutter-plugin-loader" version "1.0.0"
+
+    // Must match AGP version in build.gradle (8.6.0)
+    id "com.android.application" version "8.6.0" apply false
+
+    // Must match Kotlin version in build.gradle (1.9.20)
+    id "org.jetbrains.kotlin.android" version "1.9.20" apply false
+}
+
+include ":app"
