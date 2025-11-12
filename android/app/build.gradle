@@ -62,27 +62,10 @@ android {
         }
     }
 
-    // Check if this is a release build task
-    def isReleaseTask = gradle.startParameter.taskNames.any { task ->
-        task.contains("Release", true)
-    }
-
-    // Bundle configuration for ABI splits (reduces app size)
+    // Bundle configuration for ABI splits (reduces app size for App Bundles)
     bundle {
         abi {
-            enableSplit = isReleaseTask  // Only split in release builds
-        }
-    }
-
-    // ABI splits configuration (creates separate APKs per architecture)
-    splits {
-        abi {
-            enable isReleaseTask  // Only enable splits in release builds
-            if (enable) {
-                reset()
-                include "armeabi-v7a", "arm64-v8a", "x86_64"
-                universalApk false  // Don't create universal APK (saves space)
-            }
+            enableSplit = true  // Enable splits for App Bundles
         }
     }
 }
