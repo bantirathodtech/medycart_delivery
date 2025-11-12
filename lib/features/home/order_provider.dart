@@ -11,7 +11,6 @@ class OrderProvider extends ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-  // CHANGED: Start with isOn = false (OFF position)
   bool _isOn = false;
   bool get isOn => _isOn;
 
@@ -24,15 +23,18 @@ class OrderProvider extends ChangeNotifier {
       notifyListeners();
       return;
     }
+
     _isLoading = true;
     _error = null;
     notifyListeners();
+
     try {
       _orders = await _orderRepo.fetchAssignedOrders(deliveryBoyId);
     } catch (e) {
       _orders = [];
       _error = e.toString();
     }
+
     _isLoading = false;
     notifyListeners();
   }

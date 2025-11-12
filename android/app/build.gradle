@@ -1,4 +1,5 @@
 //filename: android/app/build.gradle
+// Android application plugin for building Android apps
 
 plugins {
     id "com.android.application"
@@ -9,56 +10,95 @@ plugins {
     // id "com.google.gms.google-services"
 }
 
+// Android configuration block
 android {
-    namespace "in.medycart.delivery"
-    compileSdkVersion 35
-    ndkVersion "27.0.12077973"
+    namespace "in.medycart.delivery"  // Package name for the app
+    compileSdkVersion 36  // Updated to 36
+    ndkVersion "27.0.12077973"  // NDK version for native code
 
+    // Java version compatibility settings
     compileOptions {
         // Must match Kotlin jvmTarget and Java version requirements
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
-        coreLibraryDesugaringEnabled true
+        coreLibraryDesugaringEnabled true  // Enable desugaring for newer Java APIs
     }
 
+    // Kotlin options configuration
     kotlinOptions {
         // Must match Java version in compileOptions
-        jvmTarget = "17"
+        jvmTarget = "17"  // Target JVM version
     }
 
+    // Default configuration for all build variants
     defaultConfig {
-        applicationId "in.medycart.delivery"
-        minSdkVersion 23
-        targetSdkVersion 35
-        versionCode flutter.versionCode.toInteger()
-        versionName flutter.versionName
-        multiDexEnabled true
+        applicationId "in.medycart.delivery"  // Unique application ID
+        minSdkVersion flutter.minSdkVersion  // Minimum Android version supported
+        targetSdkVersion 36  // Updated to 36
+        versionCode flutter.versionCode.toInteger()  // Version code from Flutter config
+        versionName flutter.versionName  // Version name from Flutter config
+        multiDexEnabled true  // Enable multidex for apps with many methods
     }
 
+    // Build type configurations
     buildTypes {
+        // Debug build configuration
         debug {
-            minifyEnabled false
-            shrinkResources false
-        }
-        release {
+            minifyEnabled false  // Disable code minification
+            shrinkResources false  // Disable resource shrinking
+            // Use debug signing config (automatically configured by Android Studio)
             signingConfig signingConfigs.debug
-            minifyEnabled false
-            shrinkResources false
-            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+
+        // Release build configuration
+        release {
+            minifyEnabled true  // Enable code shrinking with R8
+            shrinkResources true  // Remove unused resources
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    // Check if this is a release build task
+    def isReleaseTask = gradle.startParameter.taskNames.any { task ->
+        task.contains("Release", true)
+    }
+
+    // Bundle configuration for ABI splits (reduces app size)
+    bundle {
+        abi {
+            enableSplit = isReleaseTask  // Only split in release builds
+        }
+    }
+
+    // ABI splits configuration (creates separate APKs per architecture)
+    splits {
+        abi {
+            enable isReleaseTask  // Only enable splits in release builds
+            if (enable) {
+                reset()
+                include "armeabi-v7a", "arm64-v8a", "x86_64"
+                universalApk false  // Don't create universal APK (saves space)
+            }
         }
     }
 }
 
+// Dependencies for the Android app
 dependencies {
-    // Desugaring version must support all library requirements
+    // Core library desugaring for backward compatibility with newer Java APIs
     coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.4"
 
-    // AndroidX libraries should be compatible with compileSdkVersion
+    // Multidex support for apps with many methods
     implementation "androidx.multidex:multidex:2.0.1"
 
     // Core KTX version must work with AGP version
     implementation "androidx.core:core-ktx:1.12.0"
 
+    // Version constraints to ensure compatibility
     constraints {
         implementation("androidx.core:core-ktx") {
             version {

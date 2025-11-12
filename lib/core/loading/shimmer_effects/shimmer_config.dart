@@ -1,4 +1,4 @@
-library shimmer_config;
+library;
 
 import 'package:flutter/material.dart';
 import 'package:medycart_delivery/core/loading/shimmer_effects/shimmer_complex_cards/shimmer_complex_cards.dart';
@@ -48,9 +48,9 @@ class ShimmerThemeConfig {
     LinearGradient? darkShimmerGradient,
   }) {
     return ShimmerTheme(
-      child: child,
       shimmerGradient: shimmerGradient,
       darkShimmerGradient: darkShimmerGradient,
+      child: child,
     );
   }
 }

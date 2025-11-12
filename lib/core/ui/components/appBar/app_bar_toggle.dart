@@ -157,7 +157,7 @@ class AppBarToggle extends StatelessWidget implements PreferredSizeWidget {
                 // CHANGED: Starts with value = false (OFF position)
                 value: provider.isOn,
                 onChanged: (val) => provider.toggleSwitch(val, deliveryBoyId),
-                activeColor: AppColors.accent,
+                activeThumbColor: AppColors.accent,
                 activeTrackColor: Colors.white.withOpacity(0.7),
                 inactiveThumbColor: AppColors.grey,
                 inactiveTrackColor: Colors.white24,

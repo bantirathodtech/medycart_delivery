@@ -12,8 +12,8 @@ buildscript {
         classpath "com.android.tools.build:gradle:8.6.0"
 
         // Kotlin plugin version should work with both AGP and Gradle
-        // 1.9.20 is compatible with AGP 8.6.0
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.20"
+        // 2.1.0 is compatible with AGP 8.6.0
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.0"
 
         // Google Services plugin version should be compatible with AGP
         // Uncomment ONLY when using Firebase services

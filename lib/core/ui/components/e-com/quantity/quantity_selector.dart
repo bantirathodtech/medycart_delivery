@@ -4,57 +4,57 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_text_styles.dart';
 
-class QuantityControl extends StatelessWidget {
+class QuantitySelector extends StatelessWidget {
   final int quantity;
   final VoidCallback onIncrement;
   final VoidCallback onDecrement;
-  final VoidCallback? onAddToCart; // Make this optional
+  final VoidCallback onAddToCart;
+  final bool isLoading;
   final double sizeFactor;
 
-  const QuantityControl({
+  const QuantitySelector({
     super.key,
     required this.quantity,
     required this.onIncrement,
     required this.onDecrement,
-    this.onAddToCart, // Now optional
+    required this.onAddToCart,
+    this.isLoading = false,
     this.sizeFactor = 1.0,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: 36.h * sizeFactor,
-      child: quantity == 0 && onAddToCart != null
-          ? _buildAddButton(context)
-          : _buildQuantityControls(context),
-    );
+    if (quantity == 0) {
+      return _buildAddToCartButton(context);
+    }
+
+    return _buildQuantityControls(context);
   }
 
-  Widget _buildAddButton(BuildContext context) {
-    return ElevatedButton(
-      onPressed: onAddToCart,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.r),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.add_shopping_cart, size: 16.sp * sizeFactor),
-          SizedBox(width: 4.w * sizeFactor),
-          Text(
-            'ADD',
-            style: AppTextStyles.button(context).copyWith(
-              fontSize: 12.sp * sizeFactor,
-              fontWeight: FontWeight.w600,
-            ),
+  Widget _buildAddToCartButton(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: isLoading ? null : onAddToCart,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8.r * sizeFactor),
           ),
-        ],
+        ),
+        child: isLoading
+            ? SizedBox(
+                width: 20.w * sizeFactor,
+                height: 20.h * sizeFactor,
+                // Removed CircularProgressIndicator - shows nothing during loading
+              )
+            : Text(
+                'Add to Cart',
+                style: AppTextStyles.button(context).copyWith(
+                  fontSize: 14.sp * sizeFactor,
+                  color: Colors.white,
+                ),
+              ),
       ),
     );
   }
@@ -63,7 +63,7 @@ class QuantityControl extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.primary.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(8.r),
+        borderRadius: BorderRadius.circular(8.r * sizeFactor),
         border: Border.all(
           color: AppColors.primary.withOpacity(0.3),
           width: 1,
@@ -72,11 +72,10 @@ class QuantityControl extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          // Minus button - grayed out when quantity is 1 but still clickable
           _buildControlButton(
-            icon: Icons.remove,
+            icon: quantity == 1 ? Icons.delete : Icons.remove,
             onTap: onDecrement,
-            isDisabled: quantity == 1,
+            isDelete: quantity == 1,
           ),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 8.w * sizeFactor),
@@ -101,7 +100,7 @@ class QuantityControl extends StatelessWidget {
   Widget _buildControlButton({
     required IconData icon,
     required VoidCallback onTap,
-    bool isDisabled = false,
+    bool isDelete = false,
   }) {
     return InkWell(
       onTap: onTap,
@@ -110,7 +109,7 @@ class QuantityControl extends StatelessWidget {
         width: 28.w * sizeFactor,
         height: 28.h * sizeFactor,
         decoration: BoxDecoration(
-          color: isDisabled ? AppColors.grey : AppColors.primary,
+          color: isDelete ? AppColors.error : AppColors.primary,
           borderRadius: BorderRadius.circular(6.r * sizeFactor),
         ),
         child: Icon(

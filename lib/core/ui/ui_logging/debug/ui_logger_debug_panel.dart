@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../config/ui_logger_controller.dart';
 
 class UiLoggerDebugPanel extends StatefulWidget {
-  const UiLoggerDebugPanel({Key? key}) : super(key: key);
+  const UiLoggerDebugPanel({super.key});
 
   @override
   State<UiLoggerDebugPanel> createState() => _UiLoggerDebugPanelState();

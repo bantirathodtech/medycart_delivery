@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-
-import '../../constants/app_colors.dart';
-import '../../constants/app_text_styles.dart';
-import '../../utils/responsive_utils.dart';
+import 'package:medycart_delivery/core/ui/constants/app_colors.dart';
+import 'package:medycart_delivery/core/ui/constants/app_text_styles.dart';
+import 'package:medycart_delivery/core/ui/utils/responsive_utils.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final List<Widget>? actions;
   final PreferredSizeWidget? bottom;
-  final Color? backgroundColor; // made optional
-  final Color? titleColor; // made optional
+  final Color? backgroundColor;
+  final Color? titleColor;
+  final Color? iconColor; // ← REQUIRED because you use it
 
   const CustomAppBar({
     super.key,
@@ -18,6 +18,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.bottom,
     this.backgroundColor,
     this.titleColor,
+    this.iconColor, // ← REQUIRED
   });
 
   @override
@@ -26,11 +27,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: backgroundColor ?? AppColors.primary,
       title: Text(
         title,
-        style: AppTextStyles.headline2(context).copyWith(
-          color: titleColor ?? AppColors.textTertiary,
-        ),
+        style: AppTextStyles.headline2(
+          context,
+        ).copyWith(color: titleColor ?? AppColors.textTertiary),
       ),
-      iconTheme: const IconThemeData(color: AppColors.white),
+      iconTheme: IconThemeData(
+        color: iconColor ?? AppColors.white, // ← Uses the parameter
+      ),
       centerTitle: true,
       actions: actions,
       elevation: ResponsiveUtils.isWeb() ? 4 : 0,
@@ -39,7 +42,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(
-        kToolbarHeight + (bottom?.preferredSize.height ?? 0),
-      );
+  Size get preferredSize =>
+      Size.fromHeight(kToolbarHeight + (bottom?.preferredSize.height ?? 0));
 }

@@ -7,11 +7,11 @@ class ApiException extends AppException {
   final dynamic data;
 
   ApiException({
-    required String message,
-    required String code,
-    int? statusCode,
+    required super.message,
+    required super.code,
+    super.statusCode,
     this.data,
-  }) : super(message: message, code: code, statusCode: statusCode);
+  });
 
   factory ApiException.fromDioError(DioException e) {
     return ApiException(

@@ -7,15 +7,19 @@ import '../../utils/responsive_utils.dart';
 class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
-  final Color? backgroundColor; // New optional parameter
-  final Color? foregroundColor; // Optional foreground color
+  final Color? backgroundColor;
+  final Color? foregroundColor;
+  final bool isFullWidth; // Optional: control width behavior
+  final double? height; // Optional: custom height
 
   const CustomButton({
     super.key,
     required this.text,
     required this.onPressed,
-    this.backgroundColor, // Added as optional
-    this.foregroundColor, // Added as optional
+    this.backgroundColor,
+    this.foregroundColor,
+    this.isFullWidth = true, // Default to full width
+    this.height,
   });
 
   @override
@@ -23,11 +27,12 @@ class CustomButton extends StatelessWidget {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: backgroundColor ??
-            AppColors.primary, // Use provided color or default
-        foregroundColor:
-            foregroundColor ?? Colors.white, // Use provided color or default
-        minimumSize: Size(double.infinity, ResponsiveUtils.getFontSize(36)),
+        backgroundColor: backgroundColor ?? AppColors.primary,
+        foregroundColor: foregroundColor ?? Colors.white,
+        minimumSize: Size(
+          isFullWidth ? double.infinity : 0, // Conditional width
+          height ?? ResponsiveUtils.getFontSize(36), // Custom or default height
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
       child: Text(text, style: AppTextStyles.button(context)),

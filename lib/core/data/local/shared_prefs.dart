@@ -5,7 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Acts as a simple key-value store for persisting data between app sessions
 class SharedPrefs {
   // Initialize SharedPreferences instance
-  static Future<SharedPreferences> _prefs = SharedPreferences.getInstance();
+  static final Future<SharedPreferences> _prefs =
+      SharedPreferences.getInstance();
 
   // --- User Authentication Data ---
 

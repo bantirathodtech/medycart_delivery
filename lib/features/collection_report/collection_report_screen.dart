@@ -91,8 +91,10 @@ class _CollectionReportScreenState extends State<CollectionReportScreen> {
               ),
 
               // Summary Card
+              // Summary Card - Full width version
               if (provider.summary != null)
                 Container(
+                  width: double.infinity, // This makes it full width
                   padding: const EdgeInsets.all(16),
                   color: Colors.green[50],
                   child: Column(

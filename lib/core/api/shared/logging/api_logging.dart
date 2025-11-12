@@ -39,7 +39,7 @@ class ApiLogger {
     final color = _getMethodColor(method, isRetry: isRetry);
 
     // 4.3 Log request line with method, URL and timestamp
-    _log('--> ${prefix}$method $url ($time)', color: color);
+    _log('--> $prefix$method $url ($time)', color: color);
 
     // 4.4 Log content-type header
     _log(

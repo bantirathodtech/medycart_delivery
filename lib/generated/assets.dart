@@ -5,54 +5,35 @@ class Assets {
   static const String fontsLatoLatoBold = 'assets/fonts/lato/Lato-Bold.ttf';
   static const String fontsLatoLatoItalic = 'assets/fonts/lato/Lato-Italic.ttf';
   static const String fontsLatoLatoLight = 'assets/fonts/lato/Lato-Light.ttf';
-  static const String fontsLatoLatoRegular =
-      'assets/fonts/lato/Lato-Regular.ttf';
-  static const String fontsOpenSansOpenSansBold =
-      'assets/fonts/open_sans/OpenSans-Bold.ttf';
-  static const String fontsOpenSansOpenSansItalic =
-      'assets/fonts/open_sans/OpenSans-Italic.ttf';
-  static const String fontsOpenSansOpenSansLight =
-      'assets/fonts/open_sans/OpenSans-Light.ttf';
-  static const String fontsOpenSansOpenSansMedium =
-      'assets/fonts/open_sans/OpenSans-Medium.ttf';
-  static const String fontsOpenSansOpenSansRegular =
-      'assets/fonts/open_sans/OpenSans-Regular.ttf';
-  static const String fontsRobotoRobotoBold =
-      'assets/fonts/roboto/Roboto-Bold.ttf';
-  static const String fontsRobotoRobotoItalic =
-      'assets/fonts/roboto/Roboto-Italic.ttf';
-  static const String fontsRobotoRobotoLight =
-      'assets/fonts/roboto/Roboto-Light.ttf';
-  static const String fontsRobotoRobotoMedium =
-      'assets/fonts/roboto/Roboto-Medium.ttf';
-  static const String fontsRobotoRobotoRegular =
-      'assets/fonts/roboto/Roboto-Regular.ttf';
+  static const String fontsLatoLatoRegular = 'assets/fonts/lato/Lato-Regular.ttf';
+  static const String fontsOpenSansOpenSansBold = 'assets/fonts/open_sans/OpenSans-Bold.ttf';
+  static const String fontsOpenSansOpenSansItalic = 'assets/fonts/open_sans/OpenSans-Italic.ttf';
+  static const String fontsOpenSansOpenSansLight = 'assets/fonts/open_sans/OpenSans-Light.ttf';
+  static const String fontsOpenSansOpenSansMedium = 'assets/fonts/open_sans/OpenSans-Medium.ttf';
+  static const String fontsOpenSansOpenSansRegular = 'assets/fonts/open_sans/OpenSans-Regular.ttf';
+  static const String fontsRobotoRobotoBold = 'assets/fonts/roboto/Roboto-Bold.ttf';
+  static const String fontsRobotoRobotoItalic = 'assets/fonts/roboto/Roboto-Italic.ttf';
+  static const String fontsRobotoRobotoLight = 'assets/fonts/roboto/Roboto-Light.ttf';
+  static const String fontsRobotoRobotoMedium = 'assets/fonts/roboto/Roboto-Medium.ttf';
+  static const String fontsRobotoRobotoRegular = 'assets/fonts/roboto/Roboto-Regular.ttf';
+  static const String iconsMedycartLogo = 'assets/icons/medycart_logo.png';
   static const String imagesLogin = 'assets/images/login.png';
   static const String imagesLogin1 = 'assets/images/login1.png';
-  static const String imagesMedycartPatner =
-      'assets/images/Medycart_patner.png';
+  static const String imagesMedycartPatner = 'assets/images/Medycart_patner.png';
   static const String imagesRegister = 'assets/images/register.png';
   static const String latoLatoBold = 'assets/fonts/lato/Lato-Bold.ttf';
   static const String latoLatoItalic = 'assets/fonts/lato/Lato-Italic.ttf';
   static const String latoLatoLight = 'assets/fonts/lato/Lato-Light.ttf';
   static const String latoLatoRegular = 'assets/fonts/lato/Lato-Regular.ttf';
-  static const String openSansOpenSansBold =
-      'assets/fonts/open_sans/OpenSans-Bold.ttf';
-  static const String openSansOpenSansItalic =
-      'assets/fonts/open_sans/OpenSans-Italic.ttf';
-  static const String openSansOpenSansLight =
-      'assets/fonts/open_sans/OpenSans-Light.ttf';
-  static const String openSansOpenSansMedium =
-      'assets/fonts/open_sans/OpenSans-Medium.ttf';
-  static const String openSansOpenSansRegular =
-      'assets/fonts/open_sans/OpenSans-Regular.ttf';
+  static const String openSansOpenSansBold = 'assets/fonts/open_sans/OpenSans-Bold.ttf';
+  static const String openSansOpenSansItalic = 'assets/fonts/open_sans/OpenSans-Italic.ttf';
+  static const String openSansOpenSansLight = 'assets/fonts/open_sans/OpenSans-Light.ttf';
+  static const String openSansOpenSansMedium = 'assets/fonts/open_sans/OpenSans-Medium.ttf';
+  static const String openSansOpenSansRegular = 'assets/fonts/open_sans/OpenSans-Regular.ttf';
   static const String robotoRobotoBold = 'assets/fonts/roboto/Roboto-Bold.ttf';
-  static const String robotoRobotoItalic =
-      'assets/fonts/roboto/Roboto-Italic.ttf';
-  static const String robotoRobotoLight =
-      'assets/fonts/roboto/Roboto-Light.ttf';
-  static const String robotoRobotoMedium =
-      'assets/fonts/roboto/Roboto-Medium.ttf';
-  static const String robotoRobotoRegular =
-      'assets/fonts/roboto/Roboto-Regular.ttf';
+  static const String robotoRobotoItalic = 'assets/fonts/roboto/Roboto-Italic.ttf';
+  static const String robotoRobotoLight = 'assets/fonts/roboto/Roboto-Light.ttf';
+  static const String robotoRobotoMedium = 'assets/fonts/roboto/Roboto-Medium.ttf';
+  static const String robotoRobotoRegular = 'assets/fonts/roboto/Roboto-Regular.ttf';
+
 }

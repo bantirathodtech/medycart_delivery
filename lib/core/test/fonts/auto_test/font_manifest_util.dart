@@ -38,9 +38,9 @@ class FontManifestUtil {
           splitName.length > 1 ? splitName[1].toLowerCase() : 'regular';
 
       int weight = 400;
-      if (stylePart.contains('bold'))
+      if (stylePart.contains('bold')) {
         weight = 700;
-      else if (stylePart.contains('light'))
+      } else if (stylePart.contains('light'))
         weight = 300;
       else if (stylePart.contains('medium'))
         weight = 500;

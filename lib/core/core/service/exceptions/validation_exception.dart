@@ -6,9 +6,9 @@ class ValidationException extends AppException {
 
   ValidationException({
     required this.field,
-    required String message,
-    String code = 'validation_error',
-  }) : super(message: message, code: code);
+    required super.message,
+    super.code = 'validation_error',
+  });
 
   @override
   String toString() => '$field: $message';

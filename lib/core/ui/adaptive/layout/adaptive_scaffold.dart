@@ -50,7 +50,6 @@ class _DesktopScaffold extends StatelessWidget {
   final List<Widget>? actions;
 
   const _DesktopScaffold({
-    super.key,
     required this.body,
     this.title,
     this.actions,

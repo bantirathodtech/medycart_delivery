@@ -26,8 +26,8 @@ plugins {
     // Must match AGP version in build.gradle (8.6.0)
     id "com.android.application" version "8.6.0" apply false
 
-    // Must match Kotlin version in build.gradle (1.9.20)
-    id "org.jetbrains.kotlin.android" version "1.9.20" apply false
+    // Must match Kotlin version in build.gradle (2.1.0)
+    id "org.jetbrains.kotlin.android" version "2.1.0" apply false
 }
 
 include ":app"

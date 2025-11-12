@@ -8,6 +8,7 @@ import '../../../../../core/ui/components/button/custom_button.dart';
 import '../../../../../core/ui/components/text_fields/custom_text_field.dart';
 import '../../../../../core/ui/constants/app_colors.dart';
 import '../../../../../core/ui/constants/app_strings.dart';
+import '../../../../../core/ui/constants/app_text_styles.dart';
 import '../../../../../core/ui/navigation/routes/routes.dart';
 import '../../../../../core/ui/utils/responsive_utils.dart';
 import '../../../viewmodel/auth_provider.dart';
@@ -82,13 +83,23 @@ class _UsernameLoginScreenState extends State<UsernameLoginScreen> {
                 children: [
                   SizedBox(
                       height: ResponsiveUtils.getImageHeight(context,
-                          baseHeight: 100)),
-                  Image.asset('assets/images/login.png',
-                      height: ResponsiveUtils.getImageHeight(context,
-                          baseHeight: 200)),
+                          baseHeight: 60)),
+                  Text(
+                    'MedyCart Delivery App',
+                    style: AppTextStyles.headline1(context).copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
+                  ),
                   SizedBox(
                       height: ResponsiveUtils.getImageHeight(context,
-                          baseHeight: 100)),
+                          baseHeight: 32)),
+                  Image.asset('assets/images/login.png',
+                      height: ResponsiveUtils.getImageHeight(context,
+                          baseHeight: 160)),
+                  SizedBox(
+                      height: ResponsiveUtils.getImageHeight(context,
+                          baseHeight: 60)),
                   CustomTextField(
                     controller: _usernameController,
                     labelText: 'Username',

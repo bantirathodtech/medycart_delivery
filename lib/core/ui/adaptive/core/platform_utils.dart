@@ -39,7 +39,7 @@ class PlatformUtils {
     if (web != null && isWeb) return web;
 
     final width =
-        MediaQueryData.fromWindow(WidgetsBinding.instance.window).size.width;
+        MediaQueryData.fromView(WidgetsBinding.instance.window).size.width;
 
     if (width >= Breakpoints.desktop && desktop != null) return desktop;
     if (width >= Breakpoints.tablet && tablet != null) return tablet;

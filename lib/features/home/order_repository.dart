@@ -11,9 +11,32 @@ class OrderRepository {
       forceFormData: true,
     );
 
-    if (response == null || response is! List) {
-      throw Exception('Invalid order list response');
+    if (response == null) {
+      throw Exception('No response from server');
     }
-    return (response).map((e) => OrderModel.fromJson(e)).toList();
+
+    // Check if response is a Map (which it should be based on the API response)
+    if (response is Map<String, dynamic>) {
+      final status = response['status'] as String?;
+      final message = response['message'] as String?;
+
+      if (status == 'Success' && message == 'No Orders Found') {
+        // Return empty list when no orders found
+        return [];
+      }
+
+      // Check if response contains a list of orders
+      if (response.containsKey('orders') && response['orders'] is List) {
+        final ordersList = response['orders'] as List;
+        return ordersList.map((e) => OrderModel.fromJson(e)).toList();
+      }
+    }
+
+    // Handle case where response is a list directly
+    if (response is List) {
+      return response.map((e) => OrderModel.fromJson(e)).toList();
+    }
+
+    throw Exception('Invalid order list response format');
   }
 }
